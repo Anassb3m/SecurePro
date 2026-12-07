@@ -1,0 +1,181 @@
+<resources>
+    <!-- Textes généraux -->
+    <string name="app_name">SecurePro</string>
+    <string name="champ_obligatoire">Ce champ est obligatoire</string>
+    <string name="erreur_chargement">Élément introuvable</string>
+    <string name="acces_refuse">Accès refusé pour votre rôle</string>
+    <string name="btn_annuler">Annuler</string>
+    <string name="btn_supprimer">Supprimer</string>
+    <string name="btn_enregistrer">Enregistrer</string>
+    <string name="btn_oui">Oui</string>
+    <string name="btn_non">Non</string>
+    <string name="symbole_moins">-</string>
+    <string name="symbole_plus">+</string>
+
+    <!-- Liste fixe des spécialités pour les Spinners -->
+    <string-array name="specialites_array">
+        <item>Surveillance &amp; contrôle d\'accès</item>
+        <item>Rondes de nuit</item>
+        <item>Maître-chien</item>
+        <item>Vidéosurveillance</item>
+    </string-array>
+
+    <!-- Écran d'accueil (Splash) -->
+    <string name="splash_logo_initiales">SP</string>
+    <string name="splash_titre">SecurePro</string>
+    <string name="splash_sous_titre">Gestion des Agents de Sécurité</string>
+    <string name="splash_badge_operationnel">Opérations • Sécurité • Recrutement</string>
+    <string name="splash_btn_commencer">Commencer</string>
+
+    <!-- Écran de connexion et inscription -->
+    <string name="login_titre">Connexion</string>
+    <string name="login_sous_titre">Accédez à votre espace SecurePro</string>
+    <string name="login_hint_email">Adresse e-mail</string>
+    <string name="login_hint_mot_de_passe">Mot de passe</string>
+    <string name="login_rester_connecte">Rester connecté</string>
+    <string name="login_btn_connecter">Se connecter</string>
+    <string name="login_erreur_identifiants">Identifiants incorrects</string>
+    <string name="login_btn_creer_compte">Pas encore de compte ? Créer un compte</string>
+    <string name="login_demo_comptes">Comptes démo : admin@securepro.ci (admin123)\nagence@securepro.ci (agence123) • agent@securepro.ci (agent123)</string>
+
+    <string name="inscription_titre">Créer un compte</string>
+    <string name="inscription_sous_titre">Créez un compte Agent ou Agence pour accéder à SecurePro</string>
+    <string name="inscription_hint_nom">Nom complet ou entreprise</string>
+    <string name="label_role">Type de compte</string>
+    <string name="role_admin">Administrateur</string>
+    <string name="role_agence">Agence</string>
+    <string name="role_agent">Agent</string>
+    <string name="btn_valider_inscription">Créer le compte</string>
+    <string name="erreur_email_existe">Cet e-mail est déjà utilisé</string>
+    <string name="toast_compte_cree">Compte créé avec succès</string>
+
+    <!-- Tableau de bord (MainActivity) -->
+    <string name="dashboard_bonjour">Bonjour, %1$s</string>
+    <string name="dashboard_sous_titre">Tableau de bord administrateur</string>
+    <string name="espace_admin">Espace Administrateur</string>
+    <string name="espace_agence">Espace Agence</string>
+    <string name="espace_agent">Espace Agent</string>
+    <string name="stat_total_agents">Total agents</string>
+    <string name="stat_disponibles">Disponibles</string>
+    <string name="stat_affectes">Affectés</string>
+    <string name="stat_offres_publiees">Offres publiées</string>
+    <string name="stat_mes_offres">Mes offres</string>
+    <string name="stat_mes_publiees">Mes publiées</string>
+    <string name="stat_mes_brouillons">Mes brouillons</string>
+    <string name="stat_mon_matricule">Mon matricule</string>
+    <string name="stat_mon_statut">Mon statut</string>
+    <string name="stat_mon_experience">Mon expérience</string>
+    <string name="statut_a_completer">À compléter</string>
+    <string name="valeur_vide">-</string>
+    <string name="dashboard_section_actions">Actions rapides</string>
+    <string name="btn_gerer_agents">Gérer les agents</string>
+    <string name="btn_gerer_agents_desc">Consulter, ajouter et contacter vos agents</string>
+    <string name="btn_consulter_agents">Agents disponibles</string>
+    <string name="btn_consulter_agents_desc">Voir et contacter les agents disponibles</string>
+    <string name="btn_mon_profil">Mon profil</string>
+    <string name="btn_mon_profil_desc">Consulter et modifier mes informations</string>
+    <string name="btn_offres_recrutement">Offres de recrutement</string>
+    <string name="btn_offres_recrutement_desc">Publier et suivre les postes ouverts</string>
+    <string name="btn_mes_offres_desc">Gérer uniquement les offres de votre agence</string>
+    <string name="btn_offres_agent_desc">Consulter les offres de recrutement publiées</string>
+    <string name="btn_gestion_roles">Gestion des rôles et accès</string>
+    <string name="btn_gestion_roles_desc">Modifier les rôles des utilisateurs inscrits</string>
+    <string name="menu_deconnexion">Déconnexion</string>
+
+    <!-- Gestion des utilisateurs et rôles (Admin) -->
+    <string name="titre_gestion_roles">Gestion des rôles</string>
+    <string name="dialog_changer_role_titre">Modifier le rôle de %1$s</string>
+    <string name="toast_role_modifie">Rôle mis à jour</string>
+    <string name="dialog_supprimer_utilisateur_titre">Supprimer le compte</string>
+    <string name="dialog_supprimer_utilisateur_message">Voulez-vous vraiment supprimer ce compte utilisateur ?</string>
+    <string name="toast_utilisateur_supprime">Compte supprimé</string>
+    <string name="info_compte_courant">Compte connecté</string>
+
+    <!-- Liste des agents -->
+    <string name="titre_agents">Liste des agents</string>
+    <string name="hint_recherche_agent">Rechercher par nom ou matricule...</string>
+    <string name="cd_ajouter_agent">Ajouter un agent</string>
+    <string name="agent_ligne_sous_titre">Agent de sécurité • Mat : %1$s</string>
+    <string name="aucun_agent">Aucun agent trouvé</string>
+    <string name="statut_disponible">Disponible</string>
+    <string name="statut_affecte">Affecté</string>
+    <string name="statut_indisponible">Indisponible</string>
+
+    <!-- Détail d'un agent -->
+    <string name="titre_detail_agent">Profil de l\'agent</string>
+    <string name="label_matricule">Matricule</string>
+    <string name="label_telephone">Téléphone</string>
+    <string name="label_email">E-mail</string>
+    <string name="label_ville">Ville</string>
+    <string name="label_specialite">Spécialité</string>
+    <string name="label_experience">Expérience</string>
+    <string name="format_experience">%1$d ans</string>
+    <string name="format_experience_un">%1$d an</string>
+    <string name="btn_appeler">Appeler</string>
+    <string name="btn_message">Message</string>
+    <string name="btn_modifier_profil">Modifier le profil</string>
+    <string name="dialog_supprimer_agent_titre">Supprimer l\'agent</string>
+    <string name="dialog_supprimer_agent_message">Voulez-vous vraiment supprimer cet agent ?</string>
+    <string name="toast_agent_supprime">Agent supprimé</string>
+
+    <!-- Ajout / Modification d'un agent -->
+    <string name="titre_ajouter_agent">Ajouter un agent</string>
+    <string name="titre_modifier_agent">Modifier l\'agent</string>
+    <string name="hint_nom">Nom</string>
+    <string name="hint_prenom">Prénom</string>
+    <string name="hint_telephone">Téléphone</string>
+    <string name="hint_email">E-mail</string>
+    <string name="hint_ville">Ville</string>
+    <string name="label_statut">Statut</string>
+    <string name="hint_experience">Expérience (années)</string>
+    <string name="toast_agent_ajoute">Agent ajouté avec succès</string>
+    <string name="toast_agent_modifie">Agent modifié avec succès</string>
+
+    <!-- Liste des offres -->
+    <string name="titre_offres">Offres de recrutement</string>
+    <string name="cd_ajouter_offre">Publier une offre</string>
+    <string name="aucune_offre">Aucune offre disponible</string>
+    <string name="format_postes">%1$d poste(s)</string>
+    <string name="format_salaire">%1$d - %2$d FCFA</string>
+    <string name="format_offre_details">%1$s • %2$s • %3$d - %4$d FCFA</string>
+    <string name="format_date_debut">Prise de poste : %1$s</string>
+    <string name="statut_brouillon">Brouillon</string>
+    <string name="statut_publiee">Publiée</string>
+    <string name="statut_cloturee">Clôturée</string>
+    <string name="dialog_supprimer_offre_titre">Supprimer l\'offre</string>
+    <string name="dialog_supprimer_offre_message">Voulez-vous vraiment supprimer cette offre ?</string>
+    <string name="toast_offre_supprimee">Offre supprimée</string>
+
+    <!-- Publier une offre -->
+    <string name="titre_publier_offre">Nouvelle offre</string>
+    <string name="section_poste">Informations du poste</string>
+    <string name="hint_intitule_offre">Intitulé du poste</string>
+    <string name="label_nombre_postes">Nombre de postes</string>
+    <string name="section_entreprise">Entreprise et lieu</string>
+    <string name="hint_entreprise">Nom de l\'entreprise</string>
+    <string name="hint_lieu">Lieu d\'affectation</string>
+    <string name="section_conditions">Conditions et rémunération</string>
+    <string name="label_type_contrat">Type de contrat</string>
+    <string name="contrat_cdi">CDI</string>
+    <string name="contrat_cdd">CDD</string>
+    <string name="contrat_temporaire">Temporaire</string>
+    <string name="label_regime">Régime horaire</string>
+    <string name="regime_jour">Jour</string>
+    <string name="regime_nuit">Nuit</string>
+    <string name="regime_24_48">24h-48h</string>
+    <string name="hint_salaire_min">Salaire min (FCFA)</string>
+    <string name="hint_salaire_max">Salaire max (FCFA)</string>
+    <string name="label_date_prise_poste">Date de prise de poste</string>
+    <string name="btn_choisir_date">Choisir une date</string>
+    <string name="section_exigences">Exigences</string>
+    <string name="exigence_cqp">Certification CQP-APS obligatoire</string>
+    <string name="exigence_permis">Permis B requis</string>
+    <string name="exigence_experience">Expérience min. 2 ans</string>
+    <string name="exigence_nuit">Aptitude travail de nuit</string>
+    <string name="btn_publier_offre">Publier l\'offre de recrutement</string>
+    <string name="btn_enregistrer_brouillon">Enregistrer comme brouillon</string>
+    <string name="toast_offre_publiee">Offre publiée avec succès</string>
+    <string name="toast_offre_brouillon">Offre enregistrée comme brouillon</string>
+    <string name="erreur_date_obligatoire">Veuillez choisir une date de prise de poste</string>
+    <string name="erreur_salaire_invalide">Le salaire max doit être supérieur ou égal au salaire min</string>
+</resources>

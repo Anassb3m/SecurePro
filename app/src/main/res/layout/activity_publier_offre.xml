@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond_ecran"
+    android:orientation="vertical"
+    tools:context=".PublierOffreActivity">
+
+    <!-- Barre d'outils avec retour -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarPublierOffre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bleu_marine"
+        android:minHeight="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_retour"
+        app:title="@string/titre_publier_offre"
+        app:titleTextColor="@color/white" />
+
+    <!-- Formulaire défilant divisé en sections -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Section 1 : Informations du poste -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_poste"
+                        android:textColor="@color/bleu_marine"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/hint_intitule_offre"
+                        android:textColor="@color/texte_principal"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etIntituleOffre"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/fond_champ"
+                        android:hint="@string/hint_intitule_offre"
+                        android:inputType="textCapSentences"
+                        android:padding="12dp"
+                        android:textColor="@color/texte_principal"
+                        android:textColorHint="@color/texte_secondaire"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/label_specialite"
+                        android:textColor="@color/texte_principal"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spinnerSpecialiteOffre"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/fond_champ"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/label_nombre_postes"
+                        android:textColor="@color/texte_principal"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <!-- Sélecteur - / + pour le nombre de postes -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnMoinsPostes"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:padding="0dp"
+                            android:text="@string/symbole_moins"
+                            android:textColor="@color/bleu_marine"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="@color/bleu_clair"
+                            app:cornerRadius="10dp" />
+
+                        <TextView
+                            android:id="@+id/tvNombrePostes"
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:textColor="@color/texte_principal"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            tools:text="1" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPlusPostes"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:padding="0dp"
+                            android:text="@string/symbole_plus"
+                            android:textColor="@color/white"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="@color/bleu_marine"
+                            app:cornerRadius="10dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Section 2 : Entreprise et lieu -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_entreprise"
+                        android:textColor="@color/bleu_marine"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/hint_entreprise"
+                        android:textColor="@color/texte_principal"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etEntreprise"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/fond_champ"
+                        android:hint="@string/hint_entreprise"
+                        android:inputType="textCapWords"
+                        android:padding="12dp"
+                        android:textColor="@color/texte_principal"
+                        android:textColorHint="@color/texte_secondaire"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/hint_lieu"
+                        android:textColor="@color/texte_principal"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etLieu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/fond_champ"
+                        android:hint="@string/hint_lieu"
+                        android:inputType="textCapWords"
+                        android:padding="12dp"
+                        android:textColor="@color/texte_principal"
+                        android:textColorHint="@color/texte_secondaire"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Section 3 : Conditions et rémunération -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_conditions"
+                        android:textColor="@color/bleu_marine"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/label_type_contrat"
+                        android:textColor="@color/texte_principal"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgTypeContrat"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbCdi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:buttonTint="@color/bleu_marine"
+                            android:checked="true"
+                            android:text="@string/contrat_cdi"
+                            android:textColor="@color/texte_principal" />
+
+                        <RadioButton
+                            android:id="@+id/rbCdd"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:buttonTint="@color/bleu_marine"
+                            android:text="@string/contrat_cdd"
+                            android:textColor="@color/texte_principal" />
+
+                        <RadioButton
+                            android:id="@+id/rbTemporaire"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:buttonTint="@color/bleu_marine"
+                            android:text="@string/contrat_temporaire"
+                            android:textColor="@color/texte_principal" />
+                    </RadioGroup>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/label_regime"
+                        android:textColor="@color/texte_principal"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgRegime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbJour"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:buttonTint="@color/bleu_marine"
+                            android:checked="true"
+                            android:text="@string/regime_jour"
+                            android:textColor="@color/texte_principal" />
+
+                        <RadioButton
+                            android:id="@+id/rbNuit"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:buttonTint="@color/bleu_marine"
+                            android:text="@string/regime_nuit"
+                            android:textColor="@color/texte_principal" />
+
+                        <RadioButton
+                            android:id="@+id/rb24_48"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:buttonTint="@color/bleu_marine"
+                            android:text="@string/regime_24_48"
+                            android:textColor="@color/texte_principal" />
+                    </RadioGroup>
+
+                    <!-- Salaires min et max -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/etSalaireMin"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/fond_champ"
+                            android:hint="@string/hint_salaire_min"
+                            android:inputType="number"
+                            android:padding="12dp"
+                            android:textColor="@color/texte_principal"
+                            android:textColorHint="@color/texte_secondaire"
+                            android:textSize="14sp" />
+
+                        <EditText
+                            android:id="@+id/etSalaireMax"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/fond_champ"
+                            android:hint="@string/hint_salaire_max"
+                            android:inputType="number"
+                            android:padding="12dp"
+                            android:textColor="@color/texte_principal"
+                            android:textColorHint="@color/texte_secondaire"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/label_date_prise_poste"
+                        android:textColor="@color/texte_principal"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChoisirDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/btn_choisir_date"
+                        android:textAllCaps="false"
+                        android:textColor="@color/bleu_marine"
+                        app:backgroundTint="@color/bleu_clair"
+                        app:cornerRadius="10dp"
+                        app:icon="@drawable/ic_calendrier"
+                        app:iconTint="@color/bleu_marine" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Section 4 : Exigences -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_exigences"
+                        android:textColor="@color/bleu_marine"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <CheckBox
+                        android:id="@+id/cbExigenceCqp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:buttonTint="@color/bleu_marine"
+                        android:text="@string/exigence_cqp"
+                        android:textColor="@color/texte_principal" />
+
+                    <CheckBox
+                        android:id="@+id/cbExigencePermis"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/bleu_marine"
+                        android:text="@string/exigence_permis"
+                        android:textColor="@color/texte_principal" />
+
+                    <CheckBox
+                        android:id="@+id/cbExigenceExperience"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/bleu_marine"
+                        android:text="@string/exigence_experience"
+                        android:textColor="@color/texte_principal" />
+
+                    <CheckBox
+                        android:id="@+id/cbExigenceNuit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/bleu_marine"
+                        android:text="@string/exigence_nuit"
+                        android:textColor="@color/texte_principal" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Boutons Publier et Brouillon -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPublierOffre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp"
+                android:text="@string/btn_publier_offre"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/bleu_marine"
+                app:cornerRadius="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEnregistrerBrouillon"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp"
+                android:text="@string/btn_enregistrer_brouillon"
+                android:textAllCaps="false"
+                android:textColor="@color/bleu_marine"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/bleu_clair"
+                app:cornerRadius="12dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

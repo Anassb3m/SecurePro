@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Bouclier principal bleu marine -->
+    <path
+        android:fillColor="@color/bleu_marine"
+        android:pathData="M12,2L4,5.5V11.2C4,16.55 7.41,21.55 12,22.8C16.59,21.55 20,16.55 20,11.2V5.5L12,2Z" />
+    <!-- Coche verte de sécurité -->
+    <path
+        android:fillColor="@color/vert_statut"
+        android:pathData="M10.5,15.2L7.3,12L8.7,10.6L10.5,12.4L15.3,7.6L16.7,9L10.5,15.2Z" />
+</vector>

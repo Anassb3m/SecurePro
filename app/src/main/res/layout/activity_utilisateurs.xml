@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond_ecran"
+    android:orientation="vertical"
+    tools:context=".UtilisateursActivity">
+
+    <!-- Barre d'outils avec bouton retour -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarUtilisateurs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bleu_marine"
+        android:minHeight="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_retour"
+        app:title="@string/titre_gestion_roles"
+        app:titleTextColor="@color/white" />
+
+    <!-- Liste des comptes utilisateurs -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvUtilisateurs"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:padding="16dp" />
+
+</LinearLayout>

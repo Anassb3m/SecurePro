@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- On garde le même thème clair en mode nuit pour conserver le design -->
+    <style name="Base.Theme.SecurePro" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/bleu_marine</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:statusBarColor">@color/bleu_marine</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/fond_ecran</item>
+    </style>
+</resources>

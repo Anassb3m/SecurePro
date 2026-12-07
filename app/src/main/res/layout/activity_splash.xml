@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fond_entete_degrade"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <!-- Anneau et logo bouclier SecurePro -->
+    <FrameLayout
+        android:layout_width="136dp"
+        android:layout_height="136dp"
+        android:background="@drawable/fond_cercle"
+        android:backgroundTint="#33FFFFFF"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/ivLogoSplash"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/fond_cercle"
+            android:backgroundTint="@color/white"
+            android:importantForAccessibility="no"
+            android:padding="22dp"
+            android:src="@drawable/ic_logo_bouclier" />
+    </FrameLayout>
+
+    <!-- Nom de l'application -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:letterSpacing="0.03"
+        android:text="@string/splash_titre"
+        android:textColor="@color/white"
+        android:textSize="34sp"
+        android:textStyle="bold" />
+
+    <!-- Sous-titre descriptif -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="@string/splash_sous_titre"
+        android:textColor="@color/bleu_clair"
+        android:textSize="16sp" />
+
+    <!-- Pillule opérationnelle -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/fond_badge"
+        android:backgroundTint="#26FFFFFF"
+        android:paddingStart="16dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp"
+        android:text="@string/splash_badge_operationnel"
+        android:textColor="@color/white"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Bouton pour démarrer -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCommencer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:paddingTop="15dp"
+        android:paddingBottom="15dp"
+        android:text="@string/splash_btn_commencer"
+        android:textAllCaps="false"
+        android:textColor="@color/bleu_marine"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/white"
+        app:cornerRadius="14dp"
+        app:icon="@drawable/ic_fleche"
+        app:iconGravity="textEnd"
+        app:iconTint="@color/bleu_marine" />
+
+</LinearLayout>

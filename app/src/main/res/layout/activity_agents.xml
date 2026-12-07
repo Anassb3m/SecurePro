@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond_ecran"
+    tools:context=".AgentsActivity">
+
+    <!-- Barre d'outils avec flèche retour -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarAgents"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/bleu_marine"
+        android:minHeight="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/ic_retour"
+        app:title="@string/titre_agents"
+        app:titleTextColor="@color/white" />
+
+    <!-- Barre de recherche par nom ou matricule -->
+    <EditText
+        android:id="@+id/etRechercheAgent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/fond_champ"
+        android:drawableStart="@drawable/ic_recherche"
+        android:drawablePadding="10dp"
+        android:hint="@string/hint_recherche_agent"
+        android:inputType="text"
+        android:padding="12dp"
+        android:textColor="@color/texte_principal"
+        android:textColorHint="@color/texte_secondaire"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarAgents" />
+
+    <!-- Liste des agents -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvAgents"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="88dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etRechercheAgent" />
+
+    <!-- Message si aucun agent ne correspond à la recherche -->
+    <TextView
+        android:id="@+id/tvAucunAgent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/aucun_agent"
+        android:textColor="@color/texte_secondaire"
+        android:textSize="15sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etRechercheAgent" />
+
+    <!-- Bouton flottant pour ajouter un agent -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAjouterAgent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="20dp"
+        android:contentDescription="@string/cd_ajouter_agent"
+        android:src="@drawable/ic_ajouter"
+        app:backgroundTint="@color/bleu_marine"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:tint="@color/white" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Thème principal clair de SecurePro -->
+    <style name="Base.Theme.SecurePro" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/bleu_marine</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:statusBarColor">@color/bleu_marine</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/fond_ecran</item>
+    </style>
+
+    <style name="Theme.SecurePro" parent="Base.Theme.SecurePro" />
+</resources>

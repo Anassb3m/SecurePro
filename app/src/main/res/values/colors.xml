@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Couleurs principales de l'application -->
+    <color name="bleu_marine">#0F3A6E</color>
+    <color name="bleu_marine_fonce">#0A284D</color>
+    <color name="fond_ecran">#F4F6FB</color>
+    <color name="bleu_clair">#E6EEF8</color>
+
+    <!-- Couleurs des statuts (vert, orange, rouge) -->
+    <color name="vert_statut">#1B9E6B</color>
+    <color name="vert_fond">#E6F7F0</color>
+    <color name="orange_statut">#F59E0B</color>
+    <color name="orange_fond">#FEF3C7</color>
+    <color name="rouge_statut">#DC2626</color>
+    <color name="rouge_fond">#FEE2E2</color>
+
+    <!-- Couleurs de texte et bordures -->
+    <color name="texte_principal">#1E293B</color>
+    <color name="texte_secondaire">#64748B</color>
+    <color name="gris_bordure">#CBD5E1</color>
+</resources>
