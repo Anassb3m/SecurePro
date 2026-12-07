@@ -50,9 +50,14 @@ class OffresActivity : AppCompatActivity() {
         // Configuration du RecyclerView (suppression interdite pour un Agent)
         val rvOffres = findViewById<RecyclerView>(R.id.rvOffres)
         rvOffres.layoutManager = LinearLayoutManager(this)
-        adapter = OffreAdapter(emptyList(), peutSupprimer = peutPublier) { offre ->
-            confirmerSuppression(offre)
-        }
+        adapter = OffreAdapter(
+            emptyList(),
+            peutSupprimer = peutPublier,
+            onSupprimerClick = ::confirmerSuppression,
+            onOffreClick = { offre ->
+                startActivity(Intent(this, OffreDetailActivity::class.java).putExtra("OFFRE_ID", offre.id))
+            }
+        )
         rvOffres.adapter = adapter
 
         // Bouton flottant "+" pour publier une offre (Admin et Agence uniquement)

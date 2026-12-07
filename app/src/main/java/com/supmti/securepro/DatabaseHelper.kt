@@ -11,12 +11,13 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, NOM_BDD, null
 
     companion object {
         private const val NOM_BDD = "securepro.db"
-        private const val VERSION_BDD = 3
+        private const val VERSION_BDD = 4
 
         // Noms des tables
         private const val TABLE_UTILISATEURS = "utilisateurs"
         private const val TABLE_AGENTS = "agents"
         private const val TABLE_OFFRES = "offres"
+        private const val TABLE_CANDIDATURES = "candidatures"
     }
 
     // Création des 3 tables et insertion des données de départ
@@ -71,15 +72,38 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, NOM_BDD, null
             """.trimIndent()
         )
 
+        creerTableCandidatures(db)
+
         insererDonneesInitiales(db)
     }
 
-    // Suppression et recréation des tables lors d'une mise à jour de version
+    // Ajoute la table des candidatures sans effacer les comptes, agents ou offres existants
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_OFFRES")
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_AGENTS")
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_UTILISATEURS")
-        onCreate(db)
+        if (oldVersion < 4) {
+            creerTableCandidatures(db)
+        }
+    }
+
+    private fun creerTableCandidatures(db: SQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS $TABLE_CANDIDATURES (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                offre_id INTEGER NOT NULL,
+                agent_email TEXT NOT NULL COLLATE NOCASE,
+                agent_nom TEXT NOT NULL,
+                agent_prenom TEXT NOT NULL,
+                agent_matricule TEXT NOT NULL,
+                agent_telephone TEXT NOT NULL,
+                agent_ville TEXT NOT NULL,
+                agent_specialite TEXT NOT NULL,
+                agent_experience INTEGER NOT NULL,
+                date_candidature TEXT NOT NULL,
+                statut TEXT NOT NULL DEFAULT 'EN_ATTENTE',
+                UNIQUE(offre_id, agent_email)
+            )
+            """.trimIndent()
+        )
     }
 
     // Insertion des 3 comptes (Admin, Agence, Agent), des 5 agents et des 2 offres d'exemple
@@ -493,6 +517,77 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, NOM_BDD, null
         return liste
     }
 
+    fun getOffreParId(id: Long): Offre? {
+        val cursor = readableDatabase.rawQuery(
+            "SELECT * FROM $TABLE_OFFRES WHERE id = ?",
+            arrayOf(id.toString())
+        )
+        val offre = if (cursor.moveToFirst()) curseurVersOffre(cursor) else null
+        cursor.close()
+        return offre
+    }
+
+    fun getCandidaturePourOffre(offreId: Long, agentEmail: String): Candidature? {
+        return rechercherCandidatures(
+            "c.offre_id = ? AND c.agent_email = ? COLLATE NOCASE",
+            arrayOf(offreId.toString(), agentEmail)
+        ).firstOrNull()
+    }
+
+    fun getCandidaturesParAgent(agentEmail: String): List<Candidature> {
+        return rechercherCandidatures(
+            "c.agent_email = ? COLLATE NOCASE",
+            arrayOf(agentEmail)
+        )
+    }
+
+    fun getCandidaturesParAgence(emailAgence: String): List<Candidature> {
+        return rechercherCandidatures(
+            "o.cree_par_email = ? COLLATE NOCASE",
+            arrayOf(emailAgence)
+        )
+    }
+
+    fun getCandidatureParId(id: Long): Candidature? {
+        return rechercherCandidatures("c.id = ?", arrayOf(id.toString())).firstOrNull()
+    }
+
+    fun postuler(offreId: Long, agentEmail: String): Long {
+        val offre = getOffreParId(offreId) ?: return -1
+        if (offre.statut != StatutOffre.PUBLIEE) return -1
+        val agent = getAgentParEmail(agentEmail) ?: return -1
+        val valeurs = ContentValues().apply {
+            put("offre_id", offreId)
+            put("agent_email", agent.email)
+            put("agent_nom", agent.nom)
+            put("agent_prenom", agent.prenom)
+            put("agent_matricule", agent.matricule)
+            put("agent_telephone", agent.telephone)
+            put("agent_ville", agent.ville)
+            put("agent_specialite", agent.specialite)
+            put("agent_experience", agent.experience)
+            put("date_candidature", java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(java.util.Date()))
+            put("statut", StatutCandidature.EN_ATTENTE.name)
+        }
+        return writableDatabase.insertWithOnConflict(
+            TABLE_CANDIDATURES,
+            null,
+            valeurs,
+            SQLiteDatabase.CONFLICT_IGNORE
+        )
+    }
+
+    fun mettreAJourStatutCandidature(id: Long, emailAgence: String, statut: StatutCandidature): Int {
+        if (statut == StatutCandidature.EN_ATTENTE) return 0
+        val valeurs = ContentValues().apply { put("statut", statut.name) }
+        return writableDatabase.update(
+            TABLE_CANDIDATURES,
+            valeurs,
+            "id = ? AND statut = ? AND offre_id IN (SELECT id FROM $TABLE_OFFRES WHERE cree_par_email = ? COLLATE NOCASE)",
+            arrayOf(id.toString(), StatutCandidature.EN_ATTENTE.name, emailAgence)
+        )
+    }
+
     // Ajoute une nouvelle offre de recrutement
     fun ajouterOffre(offre: Offre): Long {
         val db = writableDatabase
@@ -502,7 +597,37 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, NOM_BDD, null
     // Supprime une offre par son identifiant
     fun supprimerOffre(id: Long): Int {
         val db = writableDatabase
-        return db.delete(TABLE_OFFRES, "id = ?", arrayOf(id.toString()))
+        db.beginTransaction()
+        try {
+            db.delete(TABLE_CANDIDATURES, "offre_id = ?", arrayOf(id.toString()))
+            val resultat = db.delete(TABLE_OFFRES, "id = ?", arrayOf(id.toString()))
+            db.setTransactionSuccessful()
+            return resultat
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    private fun rechercherCandidatures(condition: String, arguments: Array<String>): List<Candidature> {
+        val liste = mutableListOf<Candidature>()
+        val cursor = readableDatabase.rawQuery(
+            """
+            SELECT c.id, c.offre_id, c.agent_email, c.agent_nom, c.agent_prenom,
+                   c.agent_matricule, c.agent_telephone, c.agent_ville, c.agent_specialite,
+                   c.agent_experience, c.date_candidature, c.statut,
+                   o.intitule AS offre_intitule, o.entreprise
+            FROM $TABLE_CANDIDATURES c
+            INNER JOIN $TABLE_OFFRES o ON o.id = c.offre_id
+            WHERE $condition
+            ORDER BY c.id DESC
+            """.trimIndent(),
+            arguments
+        )
+        while (cursor.moveToNext()) {
+            liste.add(curseurVersCandidature(cursor))
+        }
+        cursor.close()
+        return liste
     }
 
     // --- FONCTIONS DE CONVERSION ---
@@ -586,6 +711,25 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, NOM_BDD, null
             exigences = cursor.getString(cursor.getColumnIndexOrThrow("exigences")),
             statut = StatutOffre.valueOf(statutTexte),
             creeParEmail = cursor.getString(cursor.getColumnIndexOrThrow("cree_par_email"))
+        )
+    }
+
+    private fun curseurVersCandidature(cursor: Cursor): Candidature {
+        return Candidature(
+            id = cursor.getLong(cursor.getColumnIndexOrThrow("id")),
+            offreId = cursor.getLong(cursor.getColumnIndexOrThrow("offre_id")),
+            agentEmail = cursor.getString(cursor.getColumnIndexOrThrow("agent_email")),
+            agentNom = cursor.getString(cursor.getColumnIndexOrThrow("agent_nom")),
+            agentPrenom = cursor.getString(cursor.getColumnIndexOrThrow("agent_prenom")),
+            agentMatricule = cursor.getString(cursor.getColumnIndexOrThrow("agent_matricule")),
+            agentTelephone = cursor.getString(cursor.getColumnIndexOrThrow("agent_telephone")),
+            agentVille = cursor.getString(cursor.getColumnIndexOrThrow("agent_ville")),
+            agentSpecialite = cursor.getString(cursor.getColumnIndexOrThrow("agent_specialite")),
+            agentExperience = cursor.getInt(cursor.getColumnIndexOrThrow("agent_experience")),
+            offreIntitule = cursor.getString(cursor.getColumnIndexOrThrow("offre_intitule")),
+            entreprise = cursor.getString(cursor.getColumnIndexOrThrow("entreprise")),
+            dateCandidature = cursor.getString(cursor.getColumnIndexOrThrow("date_candidature")),
+            statut = StatutCandidature.valueOf(cursor.getString(cursor.getColumnIndexOrThrow("statut")))
         )
     }
 }

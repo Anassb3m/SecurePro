@@ -78,6 +78,10 @@
     <string name="btn_offres_recrutement_desc">Publier et suivre les postes ouverts</string>
     <string name="btn_mes_offres_desc">Gérer uniquement les offres de votre agence</string>
     <string name="btn_offres_agent_desc">Consulter les offres de recrutement publiées</string>
+    <string name="btn_mes_candidatures">Mes candidatures</string>
+    <string name="btn_mes_candidatures_desc">Suivre l’avancement de mes demandes</string>
+    <string name="btn_candidatures_agence">Candidatures reçues</string>
+    <string name="btn_candidatures_agence_desc">Consulter et traiter les candidatures à vos offres</string>
     <string name="btn_gestion_roles">Gestion des rôles et accès</string>
     <string name="btn_gestion_roles_desc">Modifier les rôles des utilisateurs inscrits</string>
     <string name="menu_deconnexion">Déconnexion</string>
@@ -138,6 +142,7 @@
     <string name="format_postes">%1$d poste(s)</string>
     <string name="format_salaire">%1$d - %2$d FCFA</string>
     <string name="format_offre_details">%1$s • %2$s • %3$d - %4$d FCFA</string>
+    <string name="format_offre_conditions">%1$s • %2$s</string>
     <string name="format_date_debut">Prise de poste : %1$s</string>
     <string name="statut_brouillon">Brouillon</string>
     <string name="statut_publiee">Publiée</string>
@@ -145,6 +150,45 @@
     <string name="dialog_supprimer_offre_titre">Supprimer l\'offre</string>
     <string name="dialog_supprimer_offre_message">Voulez-vous vraiment supprimer cette offre ?</string>
     <string name="toast_offre_supprimee">Offre supprimée</string>
+    <string name="titre_detail_offre">Détail de l’offre</string>
+    <string name="label_specialite_offre">Spécialité</string>
+    <string name="label_conditions_offre">Contrat et régime</string>
+    <string name="label_remuneration_offre">Rémunération</string>
+    <string name="label_date_offre">Prise de poste</string>
+    <string name="label_postes_offre">Postes disponibles</string>
+    <string name="label_exigences_offre">Exigences</string>
+    <string name="valeur_aucune">Aucune exigence particulière</string>
+    <string name="btn_postuler">Postuler à cette offre</string>
+    <string name="btn_completer_profil">Compléter mon profil pour postuler</string>
+    <string name="dialog_postuler_titre">Confirmer la candidature</string>
+    <string name="dialog_postuler_message">Envoyer votre candidature pour « %1$s » ?</string>
+    <string name="toast_candidature_envoyee">Votre candidature a été envoyée</string>
+    <string name="toast_candidature_deja_envoyee">Vous avez déjà postulé à cette offre</string>
+    <string name="format_candidature_statut">Candidature : %1$s</string>
+
+    <!-- Candidatures -->
+    <string name="titre_mes_candidatures">Mes candidatures</string>
+    <string name="titre_candidatures_agence">Candidatures reçues</string>
+    <string name="aucune_candidature_agent">Vous n’avez encore postulé à aucune offre</string>
+    <string name="aucune_candidature_agence">Aucune candidature pour vos offres</string>
+    <string name="format_candidat">%1$s %2$s • %3$s</string>
+    <string name="format_candidature_date">Envoyée le %1$s</string>
+    <string name="statut_candidature_attente">En attente</string>
+    <string name="statut_candidature_acceptee">Acceptée</string>
+    <string name="statut_candidature_refusee">Refusée</string>
+    <string name="titre_detail_candidature">Détail de la candidature</string>
+    <string name="section_profil_candidat">Profil du candidat</string>
+    <string name="section_offre_candidature">Offre concernée</string>
+    <string name="format_candidat_matricule">Matricule : %1$s</string>
+    <string name="format_candidat_specialite">Spécialité : %1$s</string>
+    <string name="format_candidat_experience">Expérience : %1$d an(s)</string>
+    <string name="format_candidat_contact">Téléphone : %1$s\nE-mail : %2$s</string>
+    <string name="btn_accepter_candidature">Accepter</string>
+    <string name="btn_refuser_candidature">Refuser</string>
+    <string name="dialog_accepter_candidature">Accepter cette candidature ?</string>
+    <string name="dialog_refuser_candidature">Refuser cette candidature ?</string>
+    <string name="toast_candidature_acceptee">Candidature acceptée</string>
+    <string name="toast_candidature_refusee">Candidature refusée</string>
 
     <!-- Publier une offre -->
     <string name="titre_publier_offre">Nouvelle offre</string>

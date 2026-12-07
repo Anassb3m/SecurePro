@@ -67,6 +67,9 @@ class MainActivity : AppCompatActivity() {
         val tvDescCarteAgents = findViewById<TextView>(R.id.tvDescCarteAgents)
         val tvDescCarteOffres = findViewById<TextView>(R.id.tvDescCarteOffres)
         val cardGestionRoles = findViewById<MaterialCardView>(R.id.cardGestionRoles)
+        val cardCandidatures = findViewById<MaterialCardView>(R.id.cardCandidatures)
+        val tvTitreCarteCandidatures = findViewById<TextView>(R.id.tvTitreCarteCandidatures)
+        val tvDescCarteCandidatures = findViewById<TextView>(R.id.tvDescCarteCandidatures)
 
         // Liaison des compteurs et libellés des 4 cartes
         tvTotalAgents = findViewById(R.id.tvTotalAgents)
@@ -89,6 +92,9 @@ class MainActivity : AppCompatActivity() {
                 tvTitreCarteAgents.setText(R.string.btn_consulter_agents)
                 tvDescCarteAgents.setText(R.string.btn_consulter_agents_desc)
                 tvDescCarteOffres.setText(R.string.btn_mes_offres_desc)
+                cardCandidatures.visibility = View.VISIBLE
+                tvTitreCarteCandidatures.setText(R.string.btn_candidatures_agence)
+                tvDescCarteCandidatures.setText(R.string.btn_candidatures_agence_desc)
                 cardGestionRoles.visibility = View.GONE
             }
             else -> {
@@ -96,6 +102,9 @@ class MainActivity : AppCompatActivity() {
                 tvTitreCarteAgents.setText(R.string.btn_mon_profil)
                 tvDescCarteAgents.setText(R.string.btn_mon_profil_desc)
                 tvDescCarteOffres.setText(R.string.btn_offres_agent_desc)
+                cardCandidatures.visibility = View.VISIBLE
+                tvTitreCarteCandidatures.setText(R.string.btn_mes_candidatures)
+                tvDescCarteCandidatures.setText(R.string.btn_mes_candidatures_desc)
                 cardGestionRoles.visibility = View.GONE
             }
         }
@@ -112,6 +121,10 @@ class MainActivity : AppCompatActivity() {
         // Carte 2 : offres de recrutement (filtrées selon le rôle)
         findViewById<MaterialCardView>(R.id.cardOffresRecrutement).setOnClickListener {
             startActivity(Intent(this, OffresActivity::class.java))
+        }
+
+        cardCandidatures.setOnClickListener {
+            startActivity(Intent(this, CandidaturesActivity::class.java))
         }
 
         // Carte 3 : gestion des rôles (Administrateur uniquement)

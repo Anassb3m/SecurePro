@@ -12,7 +12,8 @@ import androidx.recyclerview.widget.RecyclerView
 class OffreAdapter(
     private var offres: List<Offre>,
     private val peutSupprimer: Boolean = true,
-    private val onSupprimerClick: (Offre) -> Unit
+    private val onSupprimerClick: (Offre) -> Unit,
+    private val onOffreClick: (Offre) -> Unit = {}
 ) : RecyclerView.Adapter<OffreAdapter.OffreViewHolder>() {
 
     // ViewHolder contenant les vues d'une carte d'offre
@@ -36,6 +37,7 @@ class OffreAdapter(
     override fun onBindViewHolder(holder: OffreViewHolder, position: Int) {
         val offre = offres[position]
         val context = holder.itemView.context
+        holder.itemView.setOnClickListener { onOffreClick(offre) }
 
         holder.tvIntituleOffre.text = offre.intitule
         holder.tvEntrepriseLieu.text = "${offre.entreprise} • ${offre.lieu}"

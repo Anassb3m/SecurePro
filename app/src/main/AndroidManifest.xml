@@ -61,6 +61,18 @@
             android:name=".OffresActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".OffreDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CandidaturesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CandidatureDetailActivity"
+            android:exported="false" />
+
         <!-- Publication d'une offre -->
         <activity
             android:name=".PublierOffreActivity"
